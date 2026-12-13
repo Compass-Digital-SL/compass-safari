@@ -18,4 +18,4 @@ python3 -m http.server 4173 --bind 127.0.0.1
 npm test
 ```
 
-Brand, contacts and all sample data are placeholders. This is a portfolio concept, not a real business.
+The brand and all sample data are placeholders, and the contact details are Compass Digital's own. This is a portfolio concept, not a real business.

@@ -65,19 +65,21 @@ test('every local asset exists', () => {
   for (const m of read('style.css').matchAll(/url\("([^"]+)"\)/g)) assert.ok(existsSync(join(root, m[1])), `missing ${m[1]}`);
 });
 
-test('no leftovers or invented contacts', () => {
-  const text = html + '\n' + script;
+test('no leftovers or invented contacts (contacts live only in CONFIG)', () => {
+  const text = html + '\n' + script.replace(/const CONFIG = \{[\s\S]*?\};/, '');
   for (const w of [/\bTODO\b/, /lorem/i, /\[X\]/, /\+94\s?\d/, /\b0\d{2}[\s-]?\d{3}[\s-]?\d{4}\b/, /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[a-z]{2,}/]) {
     assert.ok(!w.test(text), `found ${w}`);
   }
   for (const w of [/testimonial/i, /\btrusted by\b/i, /★/, /\bwelcome to\b/i]) assert.ok(!w.test(html), `found ${w}`);
 });
 
-test('CONFIG contact values stay empty', () => {
+test('CONFIG holds only Compass Digital contact details', () => {
   const block = script.match(/const CONFIG = \{([\s\S]*?)\};/)[1];
-  for (const k of ['whatsapp', 'email', 'phone', 'address', 'instagram']) {
-    assert.match(block, new RegExp(`${k}: ''`), `CONFIG.${k} should be empty until real details are supplied`);
-  }
+  assert.match(block, /whatsapp: '94763651998'/);
+  assert.match(block, /email: 'info@compassdigital\.space'/);
+  assert.match(block, /phone: '\+94 76 365 1998'/);
+  assert.match(block, /address: 'Colombo, Sri Lanka'/);
+  assert.equal((block.match(/@/g) || []).length, 1, 'one email only');
 });
 
 test('JSON-LD parses and says it is a concept', () => {

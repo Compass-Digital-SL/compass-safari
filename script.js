@@ -1,13 +1,13 @@
 // SPOORLINE, a Compass Digital concept. Static page, no build step.
 // three.js (a points-only subset of the official npm build) is loaded through the import map.
 
-// Contact details for a real launch. Every value stays empty until the owner supplies it.
+// SPOORLINE is a concept, so enquiries go to Compass Digital, the studio that made it
+// (Harsha, 2026-12-13). Source: compass-digital-site, mu-plugins/compass-contact.php.
 const CONFIG = {
-  whatsapp: '', // international digits only, e.g. country code then number
-  email: '',
-  phone: '',
-  address: '',
-  instagram: '',
+  whatsapp: '94763651998', // international digits only, country code then number
+  email: 'info@compassdigital.space',
+  phone: '+94 76 365 1998',
+  address: 'Colombo, Sri Lanka',
 };
 
 const root = document.documentElement;
@@ -15,10 +15,28 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 /* ------------------------------------------------ contacts */
+const contactHref = {
+  whatsapp: (v) => `https://wa.me/${v.replace(/\D/g, '')}`,
+  email: (v) => `mailto:${v}`,
+  phone: (v) => `tel:${v.replace(/[^\d+]/g, '')}`,
+};
 $$('[data-config]').forEach((dd) => {
-  const value = CONFIG[dd.dataset.config];
-  if (value) dd.textContent = value;
-  else dd.classList.add('is-empty');
+  const key = dd.dataset.config;
+  const value = CONFIG[key];
+  if (!value) {
+    dd.classList.add('is-empty');
+    return;
+  }
+  if (contactHref[key]) {
+    const a = document.createElement('a');
+    a.href = contactHref[key](value);
+    a.textContent = key === 'whatsapp' ? CONFIG.phone || value : value;
+    if (key === 'whatsapp') {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    dd.replaceChildren(a);
+  } else dd.textContent = value;
 });
 
 /* ------------------------------------------------ header */
@@ -83,8 +101,8 @@ form.addEventListener('submit', (ev) => {
   $('#send-mail').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Game drive request')}&body=${encodeURIComponent(text)}`;
   $('#summary').hidden = false;
   status.textContent = CONFIG.whatsapp || CONFIG.email
-    ? 'Summary ready to send.'
-    : 'Summary ready. WhatsApp and email open without a recipient, because this concept has no contact details yet.';
+    ? 'Summary ready. It goes to Compass Digital, the studio behind this concept.'
+    : 'Summary ready. WhatsApp and email open without a recipient.';
   $('#summary h3').setAttribute('tabindex', '-1');
   $('#summary h3').focus();
 });

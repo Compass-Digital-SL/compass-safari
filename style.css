@@ -356,7 +356,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 .foot { background: var(--sunk); border-top: 1px solid var(--hairline); padding: var(--s8) 0 calc(var(--s7) + env(safe-area-inset-bottom)); }
 .foot__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s7); }
 .foot__note { color: var(--text-2); max-width: 44ch; margin-top: var(--s3); }
+.foot__lead { margin: 0 0 var(--s4); color: var(--text); }
 .contacts { margin: 0; display: grid; gap: var(--s2); }
+.contacts a { color: var(--text); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 0.2em; }
+.contacts a:hover, .contacts a:focus-visible { text-decoration-color: var(--accent); }
 .contacts div { display: grid; grid-template-columns: 7rem 1fr; gap: var(--s4); }
 .contacts dt { color: var(--text-3); }
 .contacts dd { margin: 0; color: var(--text-2); }
