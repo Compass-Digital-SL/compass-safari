@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/zilla-slab-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/karla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 
   <script type="application/ld+json">
   {
@@ -63,7 +63,7 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script type="importmap">{"imports":{"three":"./assets/vendor/three.points.min.js"}}</script>
-  <script type="module" src="script.js?v=6"></script>
+  <script type="module" src="script.js?v=7"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -76,7 +76,7 @@
         <a href="#drives">Drives</a>
         <a href="#how">How we drive</a>
       </nav>
-      <a class="btn btn--small" href="#plan">Plan a drive</a>
+      <a class="btn btn--small" href="#plan">Book a drive</a>
     </div>
   </header>
 
@@ -97,7 +97,7 @@
         </h1>
         <p class="hero__lead">Private jeep drives through Sri Lanka's dry-zone parks, with a tracker who reads last night's road before the animals show. One jeep, one tracker, your group only.</p>
         <div class="hero__actions">
-          <a class="btn" href="#plan">Plan your game drive
+          <a class="btn" href="#plan">Book a game drive
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
           <a class="link" href="#journey">Ride through a sample day</a>
@@ -161,7 +161,7 @@
               <p class="stamp"><span class="stamp__time">17:40</span> on the way out</p>
               <h3 id="st5">The day's route, written down</h3>
               <p>Back at the gate as the light goes, you get your route drawn out with every stop and every sighting written into a drive log you keep.</p>
-              <a class="btn btn--ghost" href="#plan">Plan your game drive</a>
+              <a class="btn btn--ghost" href="#plan">Book a game drive</a>
             </div>
           </article>
         </div>
@@ -219,9 +219,9 @@
     <section class="plan" id="plan" aria-labelledby="plan-title">
       <div class="wrap plan__grid">
         <div class="plan__intro">
-          <h2 id="plan-title">Plan your game drive</h2>
-          <p>Choose a park, a drive and a day. We build a short summary that you send yourself on WhatsApp or by email. Nothing is booked or charged here.</p>
-          <p class="notice">SPOORLINE is a concept, so your summary goes to Compass Digital, the studio that designed it.</p>
+          <h2 id="plan-title">Book a game drive</h2>
+          <p>Choose a park, a drive and a day, and tell us where to pick you up. Your booking request goes out on WhatsApp or by email, and the reply confirms the jeep and the tracker. Nothing is charged on this page.</p>
+          <p class="notice">SPOORLINE is a concept, so your booking request goes to Compass Digital, the studio that designed it.</p>
         </div>
 
         <form class="form" id="plan-form" novalidate>
@@ -262,8 +262,19 @@
           </div>
 
           <div class="field">
-            <label for="f-name">Your name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Name for the summary…">
+            <label for="f-pickup">Pickup from</label>
+            <input id="f-pickup" name="pickup" type="text" autocomplete="off" placeholder="Hotel or town near the park…">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Name for the booking…">
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone for the reply</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Optional…">
+            </div>
           </div>
 
           <div class="field">
@@ -271,10 +282,10 @@
             <textarea id="f-notes" name="notes" rows="3" placeholder="Children on board, a camera with a long lens, birds you hope to see…"></textarea>
           </div>
 
-          <button class="btn" type="submit">Build my drive summary</button>
+          <button class="btn" type="submit">Prepare my booking request</button>
 
           <div class="summary" id="summary" hidden>
-            <h3>Your drive summary</h3>
+            <h3>Your booking request</h3>
             <pre class="summary__text" id="summary-text"></pre>
             <div class="summary__actions">
               <a class="btn" id="send-wa" href="#" target="_blank" rel="noopener">

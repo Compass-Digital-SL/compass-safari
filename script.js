@@ -45,7 +45,7 @@ const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-/* ------------------------------------------------ plan form: builds a summary the visitor sends */
+/* ------------------------------------------------ booking form: builds a request the visitor sends */
 const form = $('#plan-form');
 const dateInput = $('#f-date');
 const isoToday = () => {
@@ -76,33 +76,37 @@ form.addEventListener('submit', (ev) => {
   const status = $('#form-status');
   if (errors.length) {
     errors[0].focus();
-    status.textContent = 'A few details need a look before the summary is ready.';
+    status.textContent = 'A few details need a look before the request is ready.';
     return;
   }
 
   const day = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
     .format(new Date(dateInput.value + 'T12:00:00'));
   const lines = [
-    'SPOORLINE game drive request',
+    'SPOORLINE booking request',
     `Park: ${park.value}`,
     `Drive: ${form.drive.value}`,
     `Day: ${day}`,
     `People: ${new Intl.NumberFormat('en-GB').format(n)}`,
   ];
+  const pickup = form.pickup.value.trim();
   const name = form.name.value.trim();
+  const phone = form.phone.value.trim();
   const notes = form.notes.value.trim();
+  if (pickup) lines.push(`Pickup: ${pickup}`);
   if (name) lines.push(`Name: ${name}`);
+  if (phone) lines.push(`Phone: ${phone}`);
   if (notes) lines.push(`Notes: ${notes}`);
   const text = lines.join('\n');
 
   $('#summary-text').textContent = text;
   const digits = CONFIG.whatsapp.replace(/\D/g, '');
   $('#send-wa').href = `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
-  $('#send-mail').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Game drive request')}&body=${encodeURIComponent(text)}`;
+  $('#send-mail').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Game drive booking request')}&body=${encodeURIComponent(text)}`;
   $('#summary').hidden = false;
   status.textContent = CONFIG.whatsapp || CONFIG.email
-    ? 'Summary ready. It goes to Compass Digital, the studio behind this concept.'
-    : 'Summary ready. WhatsApp and email open without a recipient.';
+    ? 'Booking request ready. It goes to Compass Digital, the studio behind this concept.'
+    : 'Booking request ready. WhatsApp and email open without a recipient.';
   $('#summary h3').setAttribute('tabindex', '-1');
   $('#summary h3').focus();
 });
