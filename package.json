@@ -1,0 +1,13 @@
+{
+  "name": "compass-safari",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SPOORLINE, a Compass Digital concept landing page for dry-zone game drives",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

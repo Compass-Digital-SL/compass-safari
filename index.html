@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SPOORLINE dry-zone game drives · Compass Digital concept</title>
+  <meta name="description" content="SPOORLINE is a fictional Compass Digital concept: private jeep game drives in Sri Lanka's dry zone, told as one day on the dust road from gate to last light.">
+  <link rel="canonical" href="https://compass-safari.vercel.app/">
+  <meta name="theme-color" content="#15100B">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://compass-safari.vercel.app/">
+  <meta property="og:title" content="SPOORLINE dry-zone game drives · Compass Digital concept">
+  <meta property="og:description" content="One day on the dust road, from the dawn gate to the drive home, told in drifting ochre dust. A fictional Compass Digital portfolio concept.">
+  <meta property="og:image" content="https://compass-safari.vercel.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/zilla-slab-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/karla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "SPOORLINE",
+        "url": "https://compass-safari.vercel.app/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "name": "SPOORLINE",
+        "url": "https://compass-safari.vercel.app/",
+        "logo": "https://compass-safari.vercel.app/assets/favicon.svg",
+        "description": "SPOORLINE is a fictional brand created as a Compass Digital portfolio concept for a game-drive operator in Sri Lanka's dry zone. It is not a real business."
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    /* Decide early whether the 3D story runs, so the layout does not jump. script.js confirms or undoes it. */
+    (function () {
+      var d = document.documentElement;
+      try {
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var c = document.createElement('canvas');
+        var gl = c.getContext('webgl2') || c.getContext('webgl');
+        if (gl && gl.getExtension('WEBGL_lose_context')) gl.getExtension('WEBGL_lose_context').loseContext();
+        var low = (navigator.hardwareConcurrency || 8) <= 4 && Math.min(screen.width, screen.height) < 760;
+        if (!reduce && gl && !low) d.classList.add('has-3d', 'is-journey');
+      } catch (e) {}
+      setTimeout(function () { if (!d.dataset.ready) d.classList.remove('has-3d', 'is-journey'); }, 6000);
+    })();
+  </script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.points.min.js"}}</script>
+  <script type="module" src="script.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top" id="top">
+    <div class="wrap top__row">
+      <a class="mark" href="#main" aria-label="SPOORLINE, back to the top"><span translate="no">SPOORLINE</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#journey">The day</a>
+        <a href="#drives">Drives</a>
+        <a href="#how">How we drive</a>
+      </nav>
+      <a class="btn btn--small" href="#plan">Plan a drive</a>
+    </div>
+  </header>
+
+  <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <picture class="hero__still">
+        <source media="(max-width: 700px)" srcset="assets/img/scene-poster-800.webp">
+        <img src="assets/img/scene-poster-1600.webp" width="1600" height="1000" alt="" fetchpriority="high">
+      </picture>
+      <div class="wrap hero__inner">
+        <p class="stamp hero__stamp"><span class="stamp__time">05:30</span> the gate opens</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="layer" data-depth="0.6"><span class="layer__in">Dry-zone game drives</span></span>
+          <span class="layer" data-depth="1.2"><span class="layer__in">that read</span></span>
+          <span class="layer layer--accent" data-depth="2"><span class="layer__in">the dust</span></span>
+        </h1>
+        <p class="hero__lead">Private jeep drives through Sri Lanka's dry-zone parks, with a tracker who reads last night's road before the animals show. One jeep, one tracker, your group only.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#plan">Plan your game drive
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="link" href="#journey">Ride through a sample day</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <div class="journey__pin">
+        <div class="journey__track">
+          <article class="station station--intro">
+            <div class="station__text">
+              <h2 id="journey-title">One day on the dust road</h2>
+              <p>Keep scrolling and the jeep moves through the hours of a sample drive. The dust in the background takes the shape of what the tracker is reading.</p>
+              <p class="station__hint">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                Scroll to travel
+              </p>
+            </div>
+          </article>
+
+          <article class="station" data-state="1" aria-labelledby="st1">
+            <img class="station__still" src="assets/img/station-1-1200.webp" srcset="assets/img/station-1-600.webp 600w, assets/img/station-1-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 60vw" width="1200" height="800" loading="lazy" alt="Dust particles settled into rolling scrub land with a sunken road running through it">
+            <div class="station__text">
+              <p class="stamp"><span class="stamp__time">05:30</span> at the gate</p>
+              <h3 id="st1">Out before the light</h3>
+              <p>Jeeps line up at the park gate in the dark. Your tracker spends the first stretch reading last night's road: who crossed it, which way, and how long ago.</p>
+            </div>
+          </article>
+
+          <article class="station" data-state="2" aria-labelledby="st2">
+            <img class="station__still" src="assets/img/station-2-1200.webp" srcset="assets/img/station-2-600.webp 600w, assets/img/station-2-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 60vw" width="1200" height="800" loading="lazy" alt="Dust particles gathered into the shape of an elephant walking to water">
+            <div class="station__text">
+              <p class="stamp"><span class="stamp__time">07:10</span> at the waterhole</p>
+              <h3 id="st2">Elephants come down to drink</h3>
+              <p>Herds move to water while the air is still cool. We switch the engine off and let the elephants set the distance, however long that takes.</p>
+            </div>
+          </article>
+
+          <article class="station" data-state="3" aria-labelledby="st3">
+            <img class="station__still" src="assets/img/station-3-1200.webp" srcset="assets/img/station-3-600.webp 600w, assets/img/station-3-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 60vw" width="1200" height="800" loading="lazy" alt="Dust particles pressed into two leopard pugmarks on a sandy road">
+            <div class="station__text">
+              <p class="stamp"><span class="stamp__time">09:40</span> on the sand road</p>
+              <h3 id="st3">Fresh pugmarks after the last jeep</h3>
+              <p>A leopard walked this road since the last vehicle passed. The tracker reads the print size, the spacing and the direction, then chooses where to wait.</p>
+            </div>
+          </article>
+
+          <article class="station" data-state="4" aria-labelledby="st4">
+            <img class="station__still" src="assets/img/station-4-1200.webp" srcset="assets/img/station-4-600.webp 600w, assets/img/station-4-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 60vw" width="1200" height="800" loading="lazy" alt="Dust particles forming a leopard crossing the road mid-stride">
+            <div class="station__text">
+              <p class="stamp"><span class="stamp__time">11:05</span> by the rock outcrop</p>
+              <h3 id="st4">The wait, and sometimes the crossing</h3>
+              <p>Leopards keep their own hours, so no sighting is ever promised. The waiting is part of the drive, and when one does cross, you see it without a crowd of engines.</p>
+            </div>
+          </article>
+
+          <article class="station" data-state="5" aria-labelledby="st5">
+            <img class="station__still" src="assets/img/station-5-1200.webp" srcset="assets/img/station-5-600.webp 600w, assets/img/station-5-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 60vw" width="1200" height="800" loading="lazy" alt="The day's route drawn as a bright line of dust across the park terrain">
+            <div class="station__text">
+              <p class="stamp"><span class="stamp__time">17:40</span> on the way out</p>
+              <h3 id="st5">The day's route, written down</h3>
+              <p>Back at the gate as the light goes, you get your route drawn out with every stop and every sighting written into a drive log you keep.</p>
+              <a class="btn btn--ghost" href="#plan">Plan your game drive</a>
+            </div>
+          </article>
+        </div>
+
+        <ol class="hours" aria-hidden="true">
+          <li><span class="stamp__time">05:30</span></li>
+          <li><span class="stamp__time">07:10</span></li>
+          <li><span class="stamp__time">09:40</span></li>
+          <li><span class="stamp__time">11:05</span></li>
+          <li><span class="stamp__time">17:40</span></li>
+          <li class="hours__bar"><span class="hours__fill"></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="drives" id="drives" aria-labelledby="drives-title">
+      <div class="wrap">
+        <div class="drives__head">
+          <h2 id="drives-title">Three ways to spend a day in the park</h2>
+          <p class="notice" data-sample>Concept catalogue: drive types, hours and parks are illustrative sample data. Park hours and rules are set by the parks, and sightings are never guaranteed.</p>
+        </div>
+        <ul class="log" data-sample>
+          <li class="log__row">
+            <p class="log__hours"><span class="stamp__time">05:30</span> to <span class="stamp__time">11:30</span></p>
+            <h3>Morning drive</h3>
+            <p>Gate at first light, the waterhole hours, and back out before the midday heat.</p>
+          </li>
+          <li class="log__row">
+            <p class="log__hours"><span class="stamp__time">05:30</span> to <span class="stamp__time">18:15</span></p>
+            <h3>Full day</h3>
+            <p>Both cool windows with one tracker all day, and a packed lunch at a rest point between them.</p>
+          </li>
+          <li class="log__row">
+            <p class="log__hours"><span class="stamp__time">14:30</span> to <span class="stamp__time">18:15</span></p>
+            <h3>Evening drive</h3>
+            <p>Out as the heat breaks, last light at the lagoon edge, back as the gate closes.</p>
+          </li>
+        </ul>
+        <p class="drives__parks" data-sample>Parks we would plan around: <span>Yala</span>, <span>Wilpattu</span>, <span>Kumana</span>, <span>Udawalawe</span> and <span>Minneriya</span>.</p>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap how__grid">
+        <h2 id="how-title">How we drive in the park</h2>
+        <ul class="how__list">
+          <li><h3>Engine off at every sighting</h3><p>The animal hears nothing from us once we stop, and you hear everything around it.</p></li>
+          <li><h3>Marked roads only</h3><p>We never cut across scrub to get closer, even when another jeep does.</p></li>
+          <li><h3>The animal sets the distance</h3><p>If it moves toward the road, we back off. If it leaves, we let it go.</p></li>
+          <li><h3>Nothing fed, nothing called</h3><p>No food, no calls played from a phone, no torches at dusk.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="plan" id="plan" aria-labelledby="plan-title">
+      <div class="wrap plan__grid">
+        <div class="plan__intro">
+          <h2 id="plan-title">Plan your game drive</h2>
+          <p>Choose a park, a drive and a day. We build a short summary that you send yourself on WhatsApp or by email. Nothing is booked or charged here.</p>
+          <p class="notice">SPOORLINE is a concept, so the contact details are still to be added and your message opens without a recipient.</p>
+        </div>
+
+        <form class="form" id="plan-form" novalidate>
+          <div class="field">
+            <label for="f-park">Park</label>
+            <select id="f-park" name="park" required>
+              <option value="">Choose a park…</option>
+              <option>Yala</option>
+              <option>Wilpattu</option>
+              <option>Kumana</option>
+              <option>Udawalawe</option>
+              <option>Minneriya</option>
+              <option>Not sure yet</option>
+            </select>
+            <p class="field__error" id="e-park" hidden>Choose a park, or “Not sure yet”</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Drive</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="drive" value="Morning drive (05:30 to 11:30)" checked><span>Morning</span></label>
+              <label class="choice"><input type="radio" name="drive" value="Full day (05:30 to 18:15)"><span>Full day</span></label>
+              <label class="choice"><input type="radio" name="drive" value="Evening drive (14:30 to 18:15)"><span>Evening</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-date">Day</label>
+              <input id="f-date" name="date" type="date" required>
+              <p class="field__error" id="e-date" hidden>Pick a day from today onward</p>
+            </div>
+            <div class="field">
+              <label for="f-people">People</label>
+              <input id="f-people" name="people" type="number" inputmode="numeric" min="1" max="6" value="2" required>
+              <p class="field__error" id="e-people" hidden>One jeep takes 1 to 6 people</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Name for the summary…">
+          </div>
+
+          <div class="field">
+            <label for="f-notes">Anything the tracker should know</label>
+            <textarea id="f-notes" name="notes" rows="3" placeholder="Children on board, a camera with a long lens, birds you hope to see…"></textarea>
+          </div>
+
+          <button class="btn" type="submit">Build my drive summary</button>
+
+          <div class="summary" id="summary" hidden>
+            <h3>Your drive summary</h3>
+            <pre class="summary__text" id="summary-text"></pre>
+            <div class="summary__actions">
+              <a class="btn" id="send-wa" href="#" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+                Send on WhatsApp
+              </a>
+              <a class="btn btn--ghost" id="send-mail" href="#">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+                Send by email
+              </a>
+            </div>
+          </div>
+          <p class="form__status" id="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div>
+        <p class="mark" translate="no">SPOORLINE</p>
+        <p class="foot__note">A fictional brand made as a Compass Digital portfolio concept. It is not a real tour operator, and nothing on this page can be booked.</p>
+      </div>
+      <dl class="contacts" id="contacts">
+        <div><dt>WhatsApp</dt><dd data-config="whatsapp">To be added</dd></div>
+        <div><dt>Email</dt><dd data-config="email">To be added</dd></div>
+        <div><dt>Phone</dt><dd data-config="phone">To be added</dd></div>
+        <div><dt>Base</dt><dd data-config="address">To be added</dd></div>
+        <div><dt>Instagram</dt><dd data-config="instagram">To be added</dd></div>
+      </dl>
+      <p class="foot__credit">Designed and built by Compass Digital. The dust scenes are drawn in code, with no photographs.</p>
+    </div>
+  </footer>
+
+  <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>
+    <svg class="icon icon--pause" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>
+    <svg class="icon icon--play" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+    <span class="motion-toggle__label">Pause the dust</span>
+  </button>
+</body>
+</html>
