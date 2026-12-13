@@ -58,8 +58,8 @@ test('every local asset exists', () => {
   const refs = [...html.matchAll(/(?:src|href)="((?:\.\/)?assets\/[^"?#]+)/g)].map((m) => m[1]);
   const srcsets = [...html.matchAll(/srcset="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(/\s+/)[0]));
   const importmap = JSON.parse(attr(/<script type="importmap">([^<]+)<\/script>/)).imports;
-  const masks = ['elephant', 'pugmarks', 'leopard'].map((m) => `assets/masks/${m}.png`);
-  for (const f of [...refs, ...srcsets, ...Object.values(importmap), ...masks, 'style.css', 'script.js', 'assets/og.jpg']) {
+  const forms = ['elephant', 'pugmarks', 'leopard'].map((m) => `assets/forms/${m}.bin`);
+  for (const f of [...refs, ...srcsets, ...Object.values(importmap), ...forms, 'style.css', 'script.js', 'assets/og.jpg']) {
     assert.ok(existsSync(join(root, f)), `missing ${f}`);
   }
   for (const m of read('style.css').matchAll(/url\("([^"]+)"\)/g)) assert.ok(existsSync(join(root, m[1])), `missing ${m[1]}`);
@@ -90,4 +90,13 @@ test('JSON-LD parses and says it is a concept', () => {
 test('sample data is labelled', () => {
   assert.ok((html.match(/data-sample/g) || []).length >= 2);
   assert.match(html, /illustrative sample data/);
+});
+
+test('dot forms are well formed', () => {
+  for (const name of ['elephant', 'pugmarks', 'leopard']) {
+    const buf = readFileSync(join(root, `assets/forms/${name}.bin`));
+    const count = buf.readUInt32LE(0);
+    assert.ok(count >= 12000, `${name}: at least 12000 dots (desktop uses 11900)`);
+    assert.equal(buf.length, 4 + count * 7, `${name}: size matches count`);
+  }
 });

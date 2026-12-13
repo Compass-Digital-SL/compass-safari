@@ -127,7 +127,8 @@ async function startMotion() {
   const N = mobile() ? 8000 : 14000;
   const rand = mulberry32(20261213);
 
-  const masks = await Promise.all(['elephant', 'pugmarks', 'leopard'].map(loadMask));
+  // Sculpted dot forms (tools/forms.py): elephant, pugmarks, leopard, each with a baked shade per dot.
+  const forms = await Promise.all(['elephant', 'pugmarks', 'leopard'].map(loadForm));
 
   const roadX = (z) => 1.2 * Math.sin(z * 0.45);
   const height = (x, z) =>
@@ -135,70 +136,100 @@ async function startMotion() {
     0.18 * Math.sin(x * 1.7 + z * 1.1) -
     0.25 * Math.exp(-((x - roadX(z)) ** 2) / 0.18) - 1.4;
 
-  function terrain(arr, from, to, amp = 1) {
+  // Every state fills positions (arr) and a 0..1 shade per dot (sh, the light it catches).
+  function terrain(arr, sh, from, to, amp = 1) {
     for (let i = from; i < to; i++) {
       const x = (rand() - 0.5) * 16;
       const z = (rand() - 0.5) * 10 - 1;
+      const y = height(x, z);
       arr[i * 3] = x;
-      arr[i * 3 + 1] = -1.4 + (height(x, z) + 1.4) * amp;
+      arr[i * 3 + 1] = -1.4 + (y + 1.4) * amp;
       arr[i * 3 + 2] = z;
+      sh[i] = 0.42 + 0.3 * rand() + 0.35 * (y - height(x - 0.2, z + 0.2));
     }
   }
-  function dust(arr) {
+  function dust(arr, sh) {
     for (let i = 0; i < N; i++) {
       arr[i * 3] = (rand() - 0.5) * 18;
       arr[i * 3 + 1] = -1.25 + rand() ** 2 * 3.0;
       arr[i * 3 + 2] = (rand() - 0.5) * 10 - 1;
+      sh[i] = 0.5 + 0.4 * rand();
     }
   }
-  function shape(arr, mask, layout) {
-    const count = Math.floor(N * 0.85);
-    const { w, cx, cy } = layout;
-    const h = (w * mask.h) / mask.w;
+  // A form sits around its own centre (the uniform uC2..uC4) so the shader can turn it in place.
+  function shape(arr, sh, form, layout) {
+    const count = Math.min(Math.floor(N * 0.85), form.count);
+    const { k, tilt = 0 } = layout;
+    const ct = Math.cos(tilt);
+    const st = Math.sin(tilt);
+    const put = (i, x, y, z) => {
+      arr[i * 3] = x;
+      arr[i * 3 + 1] = y * ct - z * st;
+      arr[i * 3 + 2] = y * st + z * ct;
+    };
     for (let i = 0; i < count; i++) {
-      const k = mask.cells[Math.floor(rand() * mask.cells.length)];
-      const mx = (k % mask.w) + rand();
-      const my = Math.floor(k / mask.w) + rand();
-      arr[i * 3] = cx + (mx / mask.w - 0.5) * w;
-      arr[i * 3 + 1] = cy - (my / mask.h - 0.5) * h;
-      arr[i * 3 + 2] = (rand() - 0.5) * 0.55;
+      put(i, form.pos[i * 3] * k, form.pos[i * 3 + 1] * k, form.pos[i * 3 + 2] * k);
+      sh[i] = form.shade[i];
     }
-    terrain(arr, count, N, 0.4);
+    // the rest settles as a disc of ground under the form, which turns with it
+    const R = 2.6 * k;
+    for (let i = count; i < N; i++) {
+      const r = R * Math.sqrt(rand());
+      const a = rand() * Math.PI * 2;
+      put(i, Math.cos(a) * r, (rand() - 0.5) * 0.04 * k, Math.sin(a) * r * 0.75);
+      sh[i] = (0.25 + 0.3 * rand()) * (1 - 0.6 * (r / R) ** 2);
+    }
   }
-  function route(arr) {
+  function route(arr, sh) {
     const split = Math.floor(N * 0.75);
-    terrain(arr, 0, split, 0.8);
+    terrain(arr, sh, 0, split, 0.8);
     for (let i = split; i < N; i++) {
       const z = 2.5 - rand() * 8.5;
       const x = roadX(z) + (rand() - 0.5) * 0.08;
       arr[i * 3] = x;
       arr[i * 3 + 1] = -1.4 + (height(x, z) + 1.4) * 0.8 + 0.06;
       arr[i * 3 + 2] = z;
+      sh[i] = 0.85 + 0.15 * rand();
     }
   }
 
+  // c: where the form stands, k: its scale, tilt: lean towards the camera (the pugmark patch lies flat)
   const layouts = () =>
     mobile()
-      ? [{ w: 3.4, cx: 0, cy: 0.95 }, { w: 3.2, cx: 0, cy: 0.85 }, { w: 3.6, cx: 0, cy: 0.9 }]
-      : [{ w: 5.6, cx: 2.1, cy: 0.25 }, { w: 5.2, cx: 2.1, cy: 0.0 }, { w: 6.0, cx: 2.0, cy: 0.1 }];
+      ? [{ c: [0, -0.55, -1.6], k: 0.78 }, { c: [0, -0.15, 0.2], k: 0.8, tilt: 0.55 }, { c: [0.3, -0.25, -0.6], k: 0.8 }]
+      : [{ c: [2.3, -1.45, -0.6], k: 1.3 }, { c: [2.1, -1.15, 1.4], k: 1.0, tilt: 0.45 }, { c: [2.2, -1.45, 0.7], k: 1.55 }];
 
   const geo = new THREE.BufferGeometry();
   const states = Array.from({ length: 6 }, () => new Float32Array(N * 3));
+  const shades = Array.from({ length: 6 }, () => new Float32Array(N));
+  const shA = new Float32Array(N * 3);
+  const shB = new Float32Array(N * 3);
+  const centres = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
   function buildStates() {
     const L = layouts();
-    dust(states[0]);
-    terrain(states[1], 0, N);
-    shape(states[2], masks[0], L[0]);
-    shape(states[3], masks[1], L[1]);
-    shape(states[4], masks[2], L[2]);
-    route(states[5]);
-    states.forEach((arr, i) => {
-      const attr = geo.getAttribute('p' + i);
+    dust(states[0], shades[0]);
+    terrain(states[1], shades[1], 0, N);
+    shape(states[2], shades[2], forms[0], L[0]);
+    shape(states[3], shades[3], forms[1], L[1]);
+    shape(states[4], shades[4], forms[2], L[2]);
+    route(states[5], shades[5]);
+    L.forEach((l, i) => centres[i].set(...l.c));
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < 3; j++) {
+        shA[i * 3 + j] = shades[j][i];
+        shB[i * 3 + j] = shades[j + 3][i];
+      }
+    }
+    const put = (name, arr, size) => {
+      const attr = geo.getAttribute(name);
       if (attr) {
         attr.array.set(arr);
         attr.needsUpdate = true;
-      } else geo.setAttribute('p' + i, new THREE.BufferAttribute(arr, 3));
-    });
+      } else geo.setAttribute(name, new THREE.BufferAttribute(arr, size));
+    };
+    states.forEach((arr, i) => put('p' + i, arr, 3));
+    put('sA', shA, 3);
+    put('sB', shB, 3);
   }
   buildStates();
   const aRand = new Float32Array(N);
@@ -220,6 +251,13 @@ async function startMotion() {
     uFade: { value: 0 },
     uA: { value: new THREE.Color('#d9993a') },
     uB: { value: new THREE.Color('#f2e8d7') },
+    uSpin: { value: 0 },
+    uC2: { value: centres[0] },
+    uC3: { value: centres[1] },
+    uC4: { value: centres[2] },
+    uMouse: { value: new THREE.Vector2(9, 9) },
+    uPush: { value: 0 },
+    uAspect: { value: 1 },
   };
 
   const material = new THREE.ShaderMaterial({
@@ -227,14 +265,29 @@ async function startMotion() {
     transparent: true,
     depthWrite: false,
     vertexShader: /* glsl */ `
-      uniform float uState, uTime, uSize, uPR, uRoute;
+      uniform float uState, uTime, uSize, uPR, uRoute, uSpin, uPush, uAspect;
+      uniform vec3 uC2, uC3, uC4;
+      uniform vec2 uMouse;
       attribute vec3 p0; attribute vec3 p1; attribute vec3 p2; attribute vec3 p3; attribute vec3 p4; attribute vec3 p5;
+      attribute vec3 sA; attribute vec3 sB;
       attribute float aRand; attribute float aRoute;
-      varying float vMix; varying float vAlpha; varying float vRoute;
-      vec3 pick(float i) {
-        if (i < 0.5) return p0; if (i < 1.5) return p1; if (i < 2.5) return p2;
-        if (i < 3.5) return p3; if (i < 4.5) return p4; return p5;
+      varying float vMix; varying float vAlpha; varying float vRoute; varying float vShade;
+      vec3 turn(vec3 p, float a) {
+        float c = cos(a), s = sin(a);
+        return vec3(p.x * c + p.z * s, p.y, -p.x * s + p.z * c);
       }
+      vec3 pick(float i) {
+        if (i < 0.5) return p0; if (i < 1.5) return p1;
+        if (i < 2.5) return uC2 + turn(p2, uSpin);
+        if (i < 3.5) return uC3 + turn(p3, uSpin * 0.35);
+        if (i < 4.5) return uC4 + turn(p4, uSpin);
+        return p5;
+      }
+      float shadeOf(float i) {
+        if (i < 0.5) return sA.x; if (i < 1.5) return sA.y; if (i < 2.5) return sA.z;
+        if (i < 3.5) return sB.x; if (i < 4.5) return sB.y; return sB.z;
+      }
+      float formOf(float i) { return (i > 1.5 && i < 4.5) ? 1.0 : 0.0; }
       void main() {
         float s = clamp(uState, 0.0, 5.0);
         float i = min(floor(s), 4.0);
@@ -242,14 +295,23 @@ async function startMotion() {
         float d = clamp((f - aRand * 0.35) / 0.65, 0.0, 1.0);
         float e = d * d * (3.0 - 2.0 * d);
         vec3 pos = mix(pick(i), pick(i + 1.0), e);
+        vShade = mix(shadeOf(i), shadeOf(i + 1.0), e);
+        float form = mix(formOf(i), formOf(i + 1.0), e);
         float swirl = sin(e * 3.14159);
         pos += vec3(sin(aRand * 41.0 + uTime * 0.7), cos(aRand * 23.0 + uTime * 0.55) * 0.6 + 0.4, sin(aRand * 17.0 + uTime * 0.5)) * swirl * 0.55;
-        float drift = mix(0.16, 0.035, clamp(s, 0.0, 1.0));
+        float drift = mix(0.16, 0.035, clamp(s, 0.0, 1.0)) * (1.0 - 0.75 * form);
         pos += vec3(sin(uTime * 0.35 + aRand * 60.0), sin(uTime * 0.5 + aRand * 90.0) * 0.6, cos(uTime * 0.3 + aRand * 30.0)) * drift;
         vec4 mv = modelViewMatrix * vec4(pos, 1.0);
         gl_Position = projectionMatrix * mv;
+        // the pointer pushes dots aside, like a hand through dust
+        vec2 ndc = gl_Position.xy / gl_Position.w;
+        vec2 dv = (ndc - uMouse) * vec2(uAspect, 1.0);
+        float dd = length(dv);
+        float push = uPush * exp(-dd * dd / 0.02) * 0.09;
+        gl_Position.xy += (dv / max(dd, 0.001)) / vec2(uAspect, 1.0) * push * gl_Position.w;
+        vShade = min(1.0, vShade + push * 4.0);
         float r = aRoute * uRoute;
-        gl_PointSize = uSize * uPR * (0.55 + aRand * 0.9) * (1.0 + r * 0.7) / -mv.z;
+        gl_PointSize = uSize * uPR * (0.55 + aRand * 0.9) * (1.0 + r * 0.7) * (1.0 - 0.3 * form) / -mv.z;
         vMix = aRand;
         vRoute = r;
         vAlpha = clamp(1.5 - (-mv.z) / 14.0, 0.32, 1.0);
@@ -257,12 +319,13 @@ async function startMotion() {
     fragmentShader: /* glsl */ `
       uniform vec3 uA, uB;
       uniform float uFade;
-      varying float vMix; varying float vAlpha; varying float vRoute;
+      varying float vMix; varying float vAlpha; varying float vRoute; varying float vShade;
       void main() {
         float d = length(gl_PointCoord - 0.5);
         if (d > 0.5) discard;
-        float a = smoothstep(0.5, 0.12, d) * vAlpha * uFade;
-        vec3 col = mix(uA, uB, vMix * 0.55);
+        float sh = clamp(vShade, 0.0, 1.0);
+        float a = smoothstep(0.5, 0.12, d) * vAlpha * uFade * (0.22 + 0.78 * sh);
+        vec3 col = mix(uA * (0.35 + 0.75 * sh), uB, sh * sh * (0.35 + vMix * 0.35));
         col = mix(col, uB, vRoute);
         gl_FragColor = vec4(col, a);
       }`,
@@ -288,6 +351,7 @@ async function startMotion() {
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
+    uniforms.uAspect.value = camera.aspect;
     uniforms.uPR.value = pr * (innerHeight / 900);
     if (mobile() !== wasMobile) {
       wasMobile = mobile();
@@ -303,11 +367,16 @@ async function startMotion() {
   let paused = false;
   let dirty = true;
   let swing = 0; // per-station sway, set from scroll
+  let lastMove = -1e9;
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     pointer.tx = (e.clientX / innerWidth) * 2 - 1;
     pointer.ty = (e.clientY / innerHeight) * 2 - 1;
+    uniforms.uMouse.value.set(pointer.tx, -pointer.ty);
+    lastMove = performance.now();
+    dirty = true;
   }, { passive: true });
+  document.addEventListener('pointerleave', () => (lastMove = -1e9));
 
   function tick(time, delta) {
     if (!running || document.hidden) return;
@@ -315,9 +384,17 @@ async function startMotion() {
     else if (!dirty) return;
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
+    // forms turn with the pointer; on touch screens they turn slowly by themselves
+    const t = uniforms.uTime.value;
+    const idle = lastMove < 0 ? Math.sin(t * 0.25) * 0.45 : 0;
+    const spinTo = pointer.x * 0.85 + idle + swing * 0.35;
+    uniforms.uSpin.value += (spinTo - uniforms.uSpin.value) * 0.06;
+    const pushTo = performance.now() - lastMove < 1500 ? 1 : 0;
+    uniforms.uPush.value += (pushTo - uniforms.uPush.value) * 0.08;
+    if (Math.abs(spinTo - uniforms.uSpin.value) > 0.001 || Math.abs(pushTo - uniforms.uPush.value) > 0.01) dirty = true;
     const s = uniforms.uState.value;
     look.y = -0.6 + 0.3 * smooth(1.2, 1.9, s) * (1 - smooth(4.1, 4.8, s));
-    group.rotation.y = pointer.x * 0.1 + swing * 0.28 + (paused ? 0 : Math.sin(uniforms.uTime.value * 0.12) * 0.03);
+    group.rotation.y = pointer.x * 0.06 + swing * 0.12 + (paused ? 0 : Math.sin(uniforms.uTime.value * 0.12) * 0.03);
     group.rotation.x = pointer.y * 0.03;
     camera.lookAt(look);
     renderer.render(scene, camera);
@@ -439,21 +516,17 @@ function mulberry32(a) {
   };
 }
 
-function loadMask(name) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = img.naturalWidth;
-      c.height = img.naturalHeight;
-      const ctx = c.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(img, 0, 0);
-      const data = ctx.getImageData(0, 0, c.width, c.height).data;
-      const cells = [];
-      for (let i = 0; i < c.width * c.height; i++) if (data[i * 4] > 128) cells.push(i);
-      resolve({ w: c.width, h: c.height, cells });
-    };
-    img.onerror = () => reject(new Error('mask ' + name));
-    img.src = `assets/masks/${name}.png`;
-  });
+// assets/forms/<name>.bin: uint32 count, then int16 x, y, z per dot (units / 4096), then uint8 shade per dot
+async function loadForm(name) {
+  const res = await fetch(`assets/forms/${name}.bin`);
+  if (!res.ok) throw new Error('form ' + name);
+  const buf = await res.arrayBuffer();
+  const count = new DataView(buf).getUint32(0, true);
+  const raw = new Int16Array(buf.slice(4, 4 + count * 6));
+  const pos = new Float32Array(count * 3);
+  for (let i = 0; i < pos.length; i++) pos[i] = raw[i] / 4096;
+  const bytes = new Uint8Array(buf, 4 + count * 6, count);
+  const shade = new Float32Array(count);
+  for (let i = 0; i < count; i++) shade[i] = bytes[i] / 255;
+  return { count, pos, shade };
 }

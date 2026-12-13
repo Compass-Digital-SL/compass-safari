@@ -5,7 +5,7 @@ Nothing on the page can be booked; the plan form builds a summary the visitor se
 
 ## Replace before a real launch
 
-- Brand name: `SPOORLINE` is proposed and waits for sign-off (`index.html` title, meta, JSON-LD, header, footer; `assets/og.jpg` via `tools/stills.py`).
+- Brand name: `SPOORLINE`, approved by Harsha on 2026-12-13 (`index.html` title, meta, JSON-LD, header, footer; `assets/og.jpg` via `tools/stills.py`).
 - Contacts: fill `CONFIG.whatsapp`, `CONFIG.email`, `CONFIG.phone`, `CONFIG.address`, `CONFIG.instagram` at the top of `script.js`. Empty values show "To be added" in the footer and open WhatsApp or email without a recipient.
 - Sample data (`data-sample` in `index.html`): the three drive types and their hours, the list of parks, the "One jeep takes 1 to 6 people" limit in the form, and the times in the five journey stations.
 - Photographs: none yet. A real operator should add their own jeeps, trackers and sightings (with consent and credit). Stock photos must not pose as the operator's staff or vehicles.
@@ -16,6 +16,6 @@ Nothing on the page can be booked; the plan form builds a summary the visitor se
 
 - Static HTML, CSS and JS, no build step. `index.html`, `style.css`, `script.js`.
 - 3D: three.js points morphing between six states, driven by GSAP ScrollTrigger. See `DESIGN.md`.
-- Masks and stills: `python3 -I tools/stills.py` (Pillow and numpy) redraws `assets/masks/*.png`, the fallback stills and `assets/og.jpg`. The browser samples the same masks, so change a shape there.
+- Dot forms and stills: `python3 -I tools/forms.py` (numpy) sculpts `assets/forms/*.bin`; then `python3 -I tools/stills.py` (Pillow) renders the fallback stills and `assets/og.jpg` from them. The browser loads the same files, so change a shape in `tools/forms.py`.
 - Bump `?v=` on `style.css` and `script.js` in `index.html` after editing them.
 - Tests: `npm test` (Node 20+), also run by GitHub Actions on every push.

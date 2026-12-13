@@ -1,5 +1,5 @@
 ---
-brand: SPOORLINE (proposed name, a fictional Compass Digital concept)
+brand: SPOORLINE (approved name, a fictional Compass Digital concept)
 mode: persuade (one-page landing)
 colors:
   ground: "#15100B"        # dark umber, the park road before dawn
@@ -35,9 +35,9 @@ breakpoints: { phone: "<= 760px", tablet: "<= 860px" }
 ## Hero, 3D and story
 
 - Hero: type-led. The h1 is set huge in three lines on CSS 3D layers at different depths (`data-depth`). They follow the mouse slightly and fly forward at different speeds as you scroll out, while the dust settles into the ground.
-- 3D: three.js points. One `Points` object with six position attributes (`p0` to `p5`): hanging dust, terrain with a sunken road, an elephant, two pugmarks, a leopard mid-stride, the day's route. A vertex shader morphs between neighbouring states with a per-particle delay and a short swirl. Silhouettes come from the PNG masks in `assets/masks/`, drawn by `tools/stills.py`.
+- 3D: three.js points. One `Points` object with six position attributes (`p0` to `p5`): hanging dust, terrain with a sunken road, an elephant, two pugmarks, a leopard mid-stride, the day's route. A vertex shader morphs between neighbouring states with a per-particle delay and a short swirl. The elephant, pugmarks and leopard are sculpted 3D dot forms (`assets/forms/*.bin`, made by `tools/forms.py`): each dot carries a baked shade (key light, rim, occlusion, skin creases, rosettes), so the forms read as solid animals. They turn with the mouse (slowly by themselves on touch screens), and dots near the pointer are pushed aside like a hand through dust.
 - Story: horizontal journey. `#journey` is pinned; vertical scroll moves six panels sideways (intro, then 05:30, 07:10, 09:40, 11:05, 17:40). The hours bar at the bottom tracks the day.
-- Fallback: with reduced motion, no WebGL or a low-power phone, the canvas never starts, the stations stack vertically and each shows a still rendered from the same masks.
+- Fallback: with reduced motion, no WebGL or a low-power phone, the canvas never starts, the stations stack vertically and each shows a still rendered from the same dot forms.
 
 ## Do
 

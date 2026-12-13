@@ -20,9 +20,9 @@ Inline SVG paths from Lucide (lucide-static 1.91.0), ISC licence: arrow-right, m
 
 ## Images
 
-No photographs are used. Every image on the page (`assets/img/*.webp`, `assets/og.jpg`) and the silhouette masks
-(`assets/masks/*.png`) were drawn and rendered in code by `tools/stills.py` for this concept. The elephant, leopard and
-pugmark shapes are simple silhouettes, not copies of any existing artwork.
+No photographs are used. The elephant, leopard and pugmark dot forms (`assets/forms/*.bin`) were sculpted in code
+by `tools/forms.py` from simple rounded shapes, and every image on the page (`assets/img/*.webp`, `assets/og.jpg`) was
+rendered from them by `tools/stills.py` for this concept. They are not copies of any existing artwork or 3D model.
 
 ## Method
 
