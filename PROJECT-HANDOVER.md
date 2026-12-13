@@ -1,14 +1,14 @@
 # SPOORLINE handover
 
 SPOORLINE is a fictional Compass Digital portfolio concept for a game-drive operator in Sri Lanka's dry zone.
-Nothing on the page can be booked; the plan form builds a summary the visitor sends themselves.
+Nothing is charged or confirmed on the page; the booking form builds a request the visitor sends to Compass Digital on WhatsApp or by email.
 
 ## Replace before a real launch
 
 - Brand name: `SPOORLINE`, approved by Harsha on 2026-12-13 (`index.html` title, meta, JSON-LD, header, footer; `assets/og.jpg` via `tools/stills.py`).
 - Contacts: `CONFIG` at the top of `script.js` holds Compass Digital's own WhatsApp, email, phone and city (Harsha's call on 2026-12-13: every landing page uses Compass Digital's details). They come from `mu-plugins/compass-contact.php` in compass-digital-site; change both together. Instagram is left out because that file still holds a placeholder profile.
 - Sample data (`data-sample` in `index.html`): the three drive types and their hours, the list of parks, the "One jeep takes 1 to 6 people" limit in the form, and the times in the five journey stations.
-- Photographs: none yet. A real operator should add their own jeeps, trackers and sightings (with consent and credit). Stock photos must not pose as the operator's staff or vehicles.
+- Photographs: the Sightings section shows six Unsplash photos (credits in `CREDITS.md` and under each photo), labelled as samples by independent photographers. A real operator should swap in their own jeeps, trackers and sightings (with consent and credit) and drop the sample notice. Stock photos must not pose as the operator's staff or vehicles.
 - Logo: `assets/favicon.svg` is a placeholder pugmark mark.
 - Canonical and Open Graph URLs assume `https://compass-safari.vercel.app/`. Change them with any custom domain.
 

@@ -47,7 +47,8 @@ breakpoints: { phone: "<= 760px", tablet: "<= 860px" }
 
 ## Don't
 
-- No photographs pretending to be our guides, jeeps or sightings.
+- No photographs pretending to be our guides, jeeps or sightings. The Sightings photos are credited Unsplash samples and say so.
+- Sightings: prints dealt from one pile into the grid as the section arrives, a slow scroll zoom into each photo, mouse tilt, and a `<dialog>` viewer (arrows, Esc). Reduced motion keeps a plain grid and the viewer.
 - No promised sightings, prices, ratings or "trusted by" rows.
 - No glows, gradients or blur on surfaces; the dust carries the atmosphere.
 - Don't reuse Zilla Slab as a display face on another Compass page.

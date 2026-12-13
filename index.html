@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/zilla-slab-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/karla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -63,7 +63,7 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script type="importmap">{"imports":{"three":"./assets/vendor/three.points.min.js"}}</script>
-  <script type="module" src="script.js?v=7"></script>
+  <script type="module" src="script.js?v=8"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -73,6 +73,7 @@
       <a class="mark" href="#main" aria-label="SPOORLINE, back to the top"><span translate="no">SPOORLINE</span></a>
       <nav class="nav" aria-label="Main">
         <a href="#journey">The day</a>
+        <a href="#sightings">Sightings</a>
         <a href="#drives">Drives</a>
         <a href="#how">How we drive</a>
       </nav>
@@ -175,6 +176,72 @@
           <li class="hours__bar"><span class="hours__fill"></span></li>
         </ol>
       </div>
+    </section>
+
+    <section class="sightings" id="sightings" aria-labelledby="sightings-title">
+      <div class="wrap">
+        <div class="sightings__head">
+          <h2 id="sightings-title">Sightings from the parks</h2>
+          <p class="sightings__lead">This is what a morning in Yala, Udawalawe or by the Tissa lakes can bring. Move across a photo to tilt it, and open any one full size.</p>
+          <p class="notice">Real photographs of Sri Lankan safaris by independent photographers on Unsplash, shown as samples for this concept. They are not trips run by SPOORLINE.</p>
+        </div>
+        <ul class="sightings__grid" role="list">
+          <li class="sight sight--wide" style="--i:0">
+            <button class="sight__open" type="button" data-index="0" aria-label="Open the photo: Engine off, the elephant sets the distance">
+              <span class="sight__frame"><img src="assets/photos/jeep-elephant.webp" srcset="assets/photos/jeep-elephant-640.webp 640w, assets/photos/jeep-elephant.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="780" alt="A wild elephant walks across open grassland past a safari jeep with three passengers standing in the back." loading="lazy" decoding="async"></span>
+            </button>
+            <p class="sight__cap"><span class="stamp"><span class="stamp__time">Sri Lanka</span> Engine off, the elephant sets the distance</span>
+              <span class="sight__credit">Photo: <a href="https://unsplash.com/photos/v2zEiziFb44" rel="noopener">Tom Paisley</a>, Unsplash</span></p>
+          </li>
+          <li class="sight sight--tall" style="--i:1">
+            <button class="sight__open" type="button" data-index="1" aria-label="Open the photo: A leopard crosses the sand road">
+              <span class="sight__frame"><img src="assets/photos/leopard-road.webp" srcset="assets/photos/leopard-road-640.webp 640w, assets/photos/leopard-road.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="780" alt="A Sri Lankan leopard walks across a sandy park road and looks toward the camera." loading="lazy" decoding="async"></span>
+            </button>
+            <p class="sight__cap"><span class="stamp"><span class="stamp__time">Yala</span> A leopard crosses the sand road</span>
+              <span class="sight__credit">Photo: <a href="https://unsplash.com/photos/EGU-t5V5ghU" rel="noopener">Sach</a>, Unsplash</span></p>
+          </li>
+          <li class="sight" style="--i:2">
+            <button class="sight__open" type="button" data-index="2" aria-label="Open the photo: After the rain, on the forest track">
+              <span class="sight__frame"><img src="assets/photos/elephant-track.webp" srcset="assets/photos/elephant-track-640.webp 640w, assets/photos/elephant-track.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="780" alt="An elephant walks toward the camera down a wet track through green forest." loading="lazy" decoding="async"></span>
+            </button>
+            <p class="sight__cap"><span class="stamp"><span class="stamp__time">Sri Lanka</span> After the rain, on the forest track</span>
+              <span class="sight__credit">Photo: <a href="https://unsplash.com/photos/IHwt8DQk6gM" rel="noopener">Udara Karunarathna</a>, Unsplash</span></p>
+          </li>
+          <li class="sight sight--wide" style="--i:3">
+            <button class="sight__open" type="button" data-index="3" aria-label="Open the photo: A family herd with a calf">
+              <span class="sight__frame"><img src="assets/photos/herd-family.webp" srcset="assets/photos/herd-family-640.webp 640w, assets/photos/herd-family.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="780" alt="Three adult elephants stand close together on green grass with a young calf between them." loading="lazy" decoding="async"></span>
+            </button>
+            <p class="sight__cap"><span class="stamp"><span class="stamp__time">Udawalawe</span> A family herd with a calf</span>
+              <span class="sight__credit">Photo: <a href="https://unsplash.com/photos/9nNKD9tA7tY" rel="noopener">Shyaman Prasad</a>, Unsplash</span></p>
+          </li>
+          <li class="sight" style="--i:4">
+            <button class="sight__open" type="button" data-index="4" aria-label="Open the photo: Two elephants walk the lake shore">
+              <span class="sight__frame"><img src="assets/photos/lake-edge.webp" srcset="assets/photos/lake-edge-640.webp 640w, assets/photos/lake-edge.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="780" alt="Two elephants walk along a grassy lake shore while egrets and swallows fly over the water." loading="lazy" decoding="async"></span>
+            </button>
+            <p class="sight__cap"><span class="stamp"><span class="stamp__time">Tissamaharama</span> Two elephants walk the lake shore</span>
+              <span class="sight__credit">Photo: <a href="https://unsplash.com/photos/Jc-XDKM6bZk" rel="noopener">Roxanne Desgagnés</a>, Unsplash</span></p>
+          </li>
+          <li class="sight" style="--i:5">
+            <button class="sight__open" type="button" data-index="5" aria-label="Open the photo: Late light at the rock outcrop">
+              <span class="sight__frame"><img src="assets/photos/leopard-rock.webp" srcset="assets/photos/leopard-rock-640.webp 640w, assets/photos/leopard-rock.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="780" alt="A leopard sits on a dark rock in the shade of a large tree and yawns." loading="lazy" decoding="async"></span>
+            </button>
+            <p class="sight__cap"><span class="stamp"><span class="stamp__time">Yala</span> Late light at the rock outcrop</span>
+              <span class="sight__credit">Photo: <a href="https://unsplash.com/photos/_sFOJHDmO6A" rel="noopener">Tommaso Delton</a>, Unsplash</span></p>
+          </li>
+        </ul>
+      </div>
+      <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-cap">
+        <figure class="lightbox__fig">
+          <img class="lightbox__img" id="lightbox-img" src="assets/photos/jeep-elephant.webp" width="1200" height="780" alt="" loading="lazy">
+          <figcaption class="lightbox__cap" id="lightbox-cap"></figcaption>
+        </figure>
+        <div class="lightbox__bar">
+          <button class="btn btn--ghost lightbox__prev" type="button" data-step="-1">Previous</button>
+          <span class="lightbox__count" id="lightbox-count" aria-live="polite"></span>
+          <button class="btn btn--ghost lightbox__next" type="button" data-step="1">Next</button>
+          <button class="btn btn--small lightbox__close" type="button" data-close>Close</button>
+        </div>
+      </dialog>
     </section>
 
     <section class="drives" id="drives" aria-labelledby="drives-title">

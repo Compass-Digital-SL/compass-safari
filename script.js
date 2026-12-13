@@ -111,6 +111,108 @@ form.addEventListener('submit', (ev) => {
   $('#summary h3').focus();
 });
 
+/* ------------------------------------------------ sightings: real photos, dealt out, tilted, opened */
+const sightings = $('#sightings');
+if (sightings) {
+  const grid = $('.sightings__grid', sightings);
+  const items = $$('.sight', sightings);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // The prints start as one pile in the middle of the grid and are dealt into place when the section arrives.
+  if (!still && 'IntersectionObserver' in window) {
+    const box = grid.getBoundingClientRect();
+    items.forEach((li, i) => {
+      const r = li.getBoundingClientRect();
+      li.style.setProperty('--fx', `${Math.round((box.left + box.width / 2 - (r.left + r.width / 2)) * 0.8)}px`);
+      li.style.setProperty('--fy', `${Math.round((box.top + box.height / 3 - (r.top + r.height / 2)) * 0.8)}px`);
+      li.style.setProperty('--fr', `${(i % 2 ? 1 : -1) * (3 + i * 2)}deg`);
+    });
+    grid.classList.add('js-fan');
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      grid.classList.add('is-dealt');
+      io.disconnect();
+    }, { rootMargin: '0px 0px -20% 0px' });
+    io.observe(grid);
+  }
+
+  // Scrolling carries the eye into each photo: it grows slowly as it crosses the screen.
+  if (!still) {
+    const frames = $$('.sight__frame', sightings);
+    let queued = false;
+    const zoom = () => {
+      queued = false;
+      const vh = innerHeight;
+      for (const f of frames) {
+        const r = f.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) continue;
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+        f.style.setProperty('--p', p.toFixed(3));
+      }
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(zoom); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    zoom();
+  }
+
+  // A mouse tilts the print in 3D.
+  if (!still && finePointer) {
+    $$('.sight__open', sightings).forEach((btn) => {
+      const frame = $('.sight__frame', btn);
+      btn.addEventListener('pointermove', (e) => {
+        const r = frame.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        btn.classList.add('is-tilting');
+        frame.style.setProperty('--ry', `${((x - 0.5) * 10).toFixed(2)}deg`);
+        frame.style.setProperty('--rx', `${((0.5 - y) * 8).toFixed(2)}deg`);
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.classList.remove('is-tilting');
+        frame.style.setProperty('--rx', '0deg');
+        frame.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  // The viewer: full-size photo with its caption and credit, arrows to move, Esc to close.
+  const dlg = $('#lightbox');
+  const big = $('#lightbox-img');
+  const cap = $('#lightbox-cap');
+  const count = $('#lightbox-count');
+  let at = 0;
+  const show = (i) => {
+    at = (i + items.length) % items.length;
+    const img = $('img', items[at]);
+    big.src = img.getAttribute('src');
+    big.alt = img.alt;
+    cap.replaceChildren(...[...$('.sight__cap', items[at]).childNodes].map((n) => n.cloneNode(true)));
+    count.textContent = `Photo ${at + 1} of ${items.length}`;
+  };
+  $$('.sight__open', sightings).forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.index);
+      if (!dlg || typeof dlg.showModal !== 'function') {
+        location.href = $('img', items[i]).getAttribute('src');
+        return;
+      }
+      show(i);
+      dlg.showModal();
+    });
+  });
+  if (dlg) {
+    $$('[data-step]', dlg).forEach((b) => b.addEventListener('click', () => show(at + Number(b.dataset.step))));
+    $('[data-close]', dlg).addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(at + 1);
+      if (e.key === 'ArrowLeft') show(at - 1);
+    });
+  }
+}
+
 /* ------------------------------------------------ check mode: ?diag reports the 3D state in the tab title */
 const diag = (msg) => {
   if (root.dataset.diag !== undefined) document.title = `[${root.dataset.diag}] ${msg}`;
