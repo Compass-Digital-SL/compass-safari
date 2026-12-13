@@ -89,6 +89,12 @@ form.addEventListener('submit', (ev) => {
   $('#summary h3').focus();
 });
 
+/* ------------------------------------------------ check mode: ?diag reports the 3D state in the tab title */
+const diag = (msg) => {
+  if (root.dataset.diag !== undefined) document.title = `[${root.dataset.diag}] ${msg}`;
+};
+addEventListener('error', (e) => diag('error: ' + e.message));
+
 /* ------------------------------------------------ motion and 3D */
 const has3d = root.classList.contains('has-3d');
 root.dataset.ready = '1';
@@ -102,10 +108,14 @@ function dropMotion() {
 if (has3d && window.gsap && window.ScrollTrigger) {
   startMotion().catch((err) => {
     console.warn('3D scene unavailable, showing stills instead.', err);
+    diag('3d failed: ' + (err && err.message));
     dropMotion();
   });
 } else if (has3d) {
   dropMotion();
+  diag('gsap missing');
+} else {
+  diag('stills mode');
 }
 
 async function startMotion() {
@@ -317,6 +327,7 @@ async function startMotion() {
   resize();
   addEventListener('resize', resize);
   gsap.ticker.add(tick);
+  diag('3d running, ' + N + ' points');
   gsap.to(uniforms.uFade, { value: 1, duration: 1.4, ease: 'power2.out', onUpdate: () => (dirty = true) });
 
   /* ---------- pause control (the dust drifts on a loop) ---------- */
