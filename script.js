@@ -370,9 +370,9 @@ async function startMotion() {
   heroTl.to(uniforms.uState, { value: 1, ease: 'none', onUpdate: () => (dirty = true) }, 0);
   $$('.hero .layer__in').forEach((el, i) => {
     const d = Number(layers[i].dataset.depth);
-    heroTl.to(el, { z: 120 * d, y: -40 * d, opacity: 0, ease: 'none' }, 0);
+    heroTl.fromTo(el, { z: 0, y: 0, opacity: 1 }, { z: 120 * d, y: -40 * d, opacity: 0, ease: 'none', immediateRender: false }, 0);
   });
-  heroTl.to('.hero__stamp, .hero__lead, .hero__actions', { opacity: 0, y: -30, ease: 'none' }, 0);
+  heroTl.fromTo('.hero__stamp, .hero__lead, .hero__actions', { opacity: 1, y: 0 }, { opacity: 0, y: -30, ease: 'none', immediateRender: false }, 0);
 
   /* ---------- journey: vertical scroll drives the jeep sideways through the day ---------- */
   const track = $('.journey__track');
