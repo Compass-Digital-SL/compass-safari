@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/zilla-slab-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/karla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 
   <script type="application/ld+json">
   {
@@ -63,7 +63,7 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script type="importmap">{"imports":{"three":"./assets/vendor/three.points.min.js"}}</script>
-  <script type="module" src="script.js?v=8"></script>
+  <script type="module" src="script.js?v=9"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -186,14 +186,14 @@
           <p class="notice">Real photographs of Sri Lankan safaris by independent photographers on Unsplash, shown as samples for this concept. They are not trips run by SPOORLINE.</p>
         </div>
         <ul class="sightings__grid" role="list">
-          <li class="sight sight--wide" style="--i:0">
+          <li class="sight sight--half" style="--i:0">
             <button class="sight__open" type="button" data-index="0" aria-label="Open the photo: Engine off, the elephant sets the distance">
               <span class="sight__frame"><img src="assets/photos/jeep-elephant.webp" srcset="assets/photos/jeep-elephant-640.webp 640w, assets/photos/jeep-elephant.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="780" alt="A wild elephant walks across open grassland past a safari jeep with three passengers standing in the back." loading="lazy" decoding="async"></span>
             </button>
             <p class="sight__cap"><span class="stamp"><span class="stamp__time">Sri Lanka</span> Engine off, the elephant sets the distance</span>
               <span class="sight__credit">Photo: <a href="https://unsplash.com/photos/v2zEiziFb44" rel="noopener">Tom Paisley</a>, Unsplash</span></p>
           </li>
-          <li class="sight sight--tall" style="--i:1">
+          <li class="sight sight--half" style="--i:1">
             <button class="sight__open" type="button" data-index="1" aria-label="Open the photo: A leopard crosses the sand road">
               <span class="sight__frame"><img src="assets/photos/leopard-road.webp" srcset="assets/photos/leopard-road-640.webp 640w, assets/photos/leopard-road.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="780" alt="A Sri Lankan leopard walks across a sandy park road and looks toward the camera." loading="lazy" decoding="async"></span>
             </button>
@@ -207,7 +207,7 @@
             <p class="sight__cap"><span class="stamp"><span class="stamp__time">Sri Lanka</span> After the rain, on the forest track</span>
               <span class="sight__credit">Photo: <a href="https://unsplash.com/photos/IHwt8DQk6gM" rel="noopener">Udara Karunarathna</a>, Unsplash</span></p>
           </li>
-          <li class="sight sight--wide" style="--i:3">
+          <li class="sight" style="--i:3">
             <button class="sight__open" type="button" data-index="3" aria-label="Open the photo: A family herd with a calf">
               <span class="sight__frame"><img src="assets/photos/herd-family.webp" srcset="assets/photos/herd-family-640.webp 640w, assets/photos/herd-family.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="780" alt="Three adult elephants stand close together on green grass with a young calf between them." loading="lazy" decoding="async"></span>
             </button>
@@ -221,9 +221,9 @@
             <p class="sight__cap"><span class="stamp"><span class="stamp__time">Tissamaharama</span> Two elephants walk the lake shore</span>
               <span class="sight__credit">Photo: <a href="https://unsplash.com/photos/Jc-XDKM6bZk" rel="noopener">Roxanne Desgagnés</a>, Unsplash</span></p>
           </li>
-          <li class="sight" style="--i:5">
+          <li class="sight sight--full" style="--i:5">
             <button class="sight__open" type="button" data-index="5" aria-label="Open the photo: Late light at the rock outcrop">
-              <span class="sight__frame"><img src="assets/photos/leopard-rock.webp" srcset="assets/photos/leopard-rock-640.webp 640w, assets/photos/leopard-rock.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="780" alt="A leopard sits on a dark rock in the shade of a large tree and yawns." loading="lazy" decoding="async"></span>
+              <span class="sight__frame"><img src="assets/photos/leopard-rock.webp" srcset="assets/photos/leopard-rock-640.webp 640w, assets/photos/leopard-rock.webp 1200w" sizes="(max-width: 760px) 92vw, 100vw" width="1200" height="780" alt="A leopard sits on a dark rock in the shade of a large tree and yawns." loading="lazy" decoding="async"></span>
             </button>
             <p class="sight__cap"><span class="stamp"><span class="stamp__time">Yala</span> Late light at the rock outcrop</span>
               <span class="sight__credit">Photo: <a href="https://unsplash.com/photos/_sFOJHDmO6A" rel="noopener">Tommaso Delton</a>, Unsplash</span></p>
@@ -386,7 +386,7 @@
           <div><dt>Studio</dt><dd data-config="address">Compass Digital</dd></div>
         </dl>
       </div>
-      <p class="foot__credit">Designed and built by Compass Digital. The dust scenes are drawn in code, with no photographs.</p>
+      <p class="foot__credit">Designed and built by Compass Digital. The dust scenes are drawn in code; the Sightings photos are credited Unsplash samples.</p>
     </div>
   </footer>
 

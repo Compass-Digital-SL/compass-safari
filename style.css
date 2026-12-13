@@ -276,12 +276,12 @@ html.is-journey .hours {
 .sightings__grid {
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s6) var(--s5);
-  grid-auto-flow: dense;
 }
 .sight { grid-column: span 2; display: grid; gap: var(--s3); align-content: start; }
-.sight--wide { grid-column: span 4; }
-.sight--tall { grid-column: span 2; grid-row: span 2; }
-.sight:nth-child(5), .sight:nth-child(6) { grid-column: span 3; }
+.sight--half { grid-column: span 3; }
+.sight--full { grid-column: 1 / -1; }
+.sight--full .sight__frame { aspect-ratio: 21 / 9; }
+.sight--full img { object-position: 50% 72%; }
 .sight__open {
   display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;
   border-radius: var(--r-panel); perspective: 900px;
@@ -293,8 +293,6 @@ html.is-journey .hours {
   transition: transform 500ms var(--ease), box-shadow 500ms var(--ease);
   transform-style: preserve-3d;
 }
-.sight--tall .sight__frame { aspect-ratio: auto; height: 100%; min-height: 22rem; }
-.sight--tall .sight__open { height: calc(100% - 3.2rem); }
 .sight__frame img {
   width: 100%; height: 100%; object-fit: cover; display: block;
   transform: scale(calc(1.02 + var(--p, 0) * 0.16)) translateY(calc((0.5 - var(--p, 0.5)) * 3%));
@@ -303,14 +301,26 @@ html.is-journey .hours {
   filter: saturate(0.92);
 }
 .sight__open:hover .sight__frame, .sight__open:focus-visible .sight__frame { box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.7); }
-.sight__open:hover .js-fan.is-dealt .sight { transform: none; opacity: 1; }
+.sight__open:hover img { filter: saturate(1.05); }
+.sight__open.is-tilting .sight__frame { transition: transform 120ms linear, box-shadow 500ms var(--ease); }
+.sight__cap { display: grid; gap: var(--s1); justify-items: start; }
+.sight__credit { font-size: var(--fs-caption); color: var(--text-3); }
+.sight__credit a { color: var(--text-2); text-underline-offset: 3px; }
+.sight__credit a:hover { color: var(--text); }
+
+/* the stack: prints start piled in the middle and are dealt out as the section comes in */
+.js-fan .sight {
+  transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--fr, 0deg)) scale(0.86);
+  opacity: 0;
+  transition: transform 1100ms var(--ease), opacity 700ms var(--ease);
+  transition-delay: calc(var(--i) * 90ms);
+}
+.js-fan.is-dealt .sight { transform: none; opacity: 1; }
 
 @media (max-width: 860px) {
   .sightings__grid { grid-template-columns: 1fr 1fr; }
-  .sight, .sight--wide, .sight:nth-child(5), .sight:nth-child(6) { grid-column: span 2; }
-  .sight--tall { grid-row: auto; }
-  .sight--tall .sight__frame { aspect-ratio: 4 / 5; height: auto; min-height: 0; }
-  .sight--tall .sight__open { height: auto; }
+  .sight, .sight--half { grid-column: span 2; }
+  .sight--full .sight__frame { aspect-ratio: 1200 / 780; }
 }
 
 /* the viewer */
